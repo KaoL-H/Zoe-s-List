@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zoe's List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&family=Noto+Sans+Thai:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <div id="loadError" class="load-error" hidden>
+    <h2>Could not load your list</h2>
+    <p>Browsers block loading the CSV when you open this page as a file. Serve the project folder over HTTP, then refresh.</p>
+    <code>cd to this folder, then run:<br>npx --yes serve .<br><br>Or: python -m http.server 8080</code>
+    <p style="margin-top:1.5rem">Alternatively, run <strong>node scripts/build.mjs</strong> to generate <strong>places-data.js</strong> and reload (works offline with the bundled data).</p>
+    <p style="margin-top:1rem;font-size:0.9rem;max-width:36rem">With <strong>GOOGLE_MAPS_API_KEY</strong> in <code>.env</code> (Places API New enabled), run <strong>node scripts/build.mjs</strong> to merge ratings, reviews, price, blurbs, and addresses from Google. Use <strong>--no-enrich</strong> to skip. Cache: <code>.places-enrich-cache.json</code>.</p>
+  </div>
+
+  <div id="appRoot" hidden>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h1 class="hero-title">Zoe's<br><em>List</em></h1>
+          <p class="hero-subtitle">Placed want to go—mostly food, a few detours. Shared with friends who like exploring.</p>
+          <div class="hero-count">
+            <div class="hero-count-item">
+              <div class="hero-count-number" id="totalCount">0</div>
+              <div class="hero-count-label">Places</div>
+            </div>
+            <div class="hero-count-item">
+              <div class="hero-count-number" id="catCount">0</div>
+              <div class="hero-count-label">Cuisines</div>
+            </div>
+            <div class="hero-count-item">
+              <div class="hero-count-number" id="pickCount">0</div>
+              <div class="hero-count-label">Top picks</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-illustration" aria-hidden="true">
+          <img class="hero-main-art" src="Graphics/Main.svg" width="701" height="2409" alt="" decoding="async" fetchpriority="low">
+        </div>
+      </div>
+      <div class="scroll-hint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14m0 0l-6-6m6 6l6-6"/></svg>
+      </div>
+    </section>
+
+    <div class="toolbar scrolled" id="toolbar">
+      <div class="toolbar-inner">
+        <div class="toolbar-logo">Zoe's <em>List</em></div>
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" id="searchInput" placeholder="Search places..." autocomplete="off">
+        </div>
+        <div class="result-count" id="resultCount"></div>
+      </div>
+      <div class="filter-bar-label">Cuisine</div>
+      <div class="categories-bar">
+        <ul class="categories-list" id="categoryList"></ul>
+      </div>
+      <div class="filter-bar-label">Area</div>
+      <div class="categories-bar" style="padding-top:0;">
+        <ul class="categories-list" id="neighborhoodList"></ul>
+      </div>
+    </div>
+
+    <section class="featured-section" id="featuredSection">
+      <div class="featured-header">
+        <h2 class="featured-title">Top picks</h2>
+        <span class="featured-subtitle">Places I&rsquo;ll definitely revisit</span>
+      </div>
+      <div class="featured-container">
+        <button class="scroll-btn prev" id="prevBtn" aria-label="Previous">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="featured-scroll" id="featuredScroll"></div>
+        <button class="scroll-btn next" id="nextBtn" aria-label="Next">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <main class="main-content" id="mainContent"></main>
+    <div class="no-results" id="noResults">
+      <div class="no-results-text">No places match</div>
+      <div class="no-results-sub">Try another cuisine, area, or search.</div>
+    </div>
+
+    <footer class="site-footer">
+      <p class="footer-text">From Google Maps · For friends</p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
